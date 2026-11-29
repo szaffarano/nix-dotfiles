@@ -150,7 +150,8 @@ in {
       # linters
       golangci-lint
       shellcheck
-      hadolint
+      # FIXME: broken package
+      # hadolint
       vale
 
       # LSP servers
