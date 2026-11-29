@@ -388,8 +388,11 @@ home-manager switch --flake .
 ### Nix Files
 
 - **Formatter**: alejandra (2-space indentation)
+
 - **Dead code removal**: deadnix
+
 - **Linting**: statix
+
 - **Module structure**:
 
   ```nix
@@ -401,7 +404,9 @@ home-manager switch --flake .
   ```
 
 - Use `lib.mkIf`, `lib.mkDefault`, `lib.mkForce` for conditionals
+
 - Prefer explicit `pkgs.package` over `with pkgs;`
+
 - Function arguments: use `...` for unused parameters
 
 ### Python Files
@@ -458,7 +463,9 @@ home-manager switch --flake .
 ### Adding a New Feature
 
 1. Create feature module in `modules/nixos/features/<feature>.nix`
+
 2. Add to `modules/nixos/features/default.nix` imports
+
 3. Use pattern:
 
    ```nix
@@ -476,12 +483,15 @@ home-manager switch --flake .
 ### Adding a Custom Package
 
 1. Create `pkgs/<package-name>/default.nix`
+
 2. Add to `pkgs/default.nix` packages set
+
 3. Reference as `pkgs.<package-name>` in configs
 
 ### Managing Secrets
 
 1. Edit secrets: `sops system/<hostname>/secrets.yaml`
+
 2. Reference in config:
 
    ```nix
