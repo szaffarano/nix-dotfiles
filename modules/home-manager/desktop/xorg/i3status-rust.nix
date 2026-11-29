@@ -90,17 +90,6 @@ in
               ];
             }
             {
-              block = "time";
-              format = " $timestamp.datetime(f:'%Y-%m-%d %R') ";
-              interval = 5;
-              click = [
-                {
-                  button = "left";
-                  cmd = "${pkgs.zenity}/bin/zenity --calendar";
-                }
-              ];
-            }
-            {
               block = "toggle";
               command_on = lockOn;
               command_off = lockOff;
@@ -131,6 +120,17 @@ in
             }
             {
               block = "battery";
+            }
+            {
+              block = "time";
+              format = " $timestamp.datetime(f:'%Y-%m-%d %R') ";
+              interval = 5;
+              click = [
+                {
+                  button = "left";
+                  cmd = "${pkgs.zenity}/bin/zenity --calendar";
+                }
+              ];
             }
           ];
         };
