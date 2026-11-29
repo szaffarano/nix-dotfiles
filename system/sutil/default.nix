@@ -56,11 +56,17 @@ in {
       "quietboot"
       "sensible"
       "syncthing"
+      "tlp"
       "virtualisation"
       "yubikey"
     ];
   };
   boot.plymouth.enable = false;
+
+  services.tlp.settings = {
+    START_CHARGE_THRESH_BAT0 = 50;
+    STOP_CHARGE_THRESH_BAT0 = 80;
+  };
 
   services = {
     passSecretService = {
