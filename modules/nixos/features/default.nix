@@ -15,6 +15,7 @@
     ./sensible.nix
     ./sway.nix
     ./syncthing.nix
+    ./tlp.nix
     ./virtualisation.nix
     ./yubikey.nix
   ];
