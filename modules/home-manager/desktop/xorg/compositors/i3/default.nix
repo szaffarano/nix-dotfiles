@@ -57,6 +57,7 @@ in
                   size = sizeAsInt * 0.9;
                 };
                 trayOutput = "primary";
+                trayPadding = 5;
               }
             ];
 
