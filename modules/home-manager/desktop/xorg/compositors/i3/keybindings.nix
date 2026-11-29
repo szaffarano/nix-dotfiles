@@ -14,13 +14,23 @@
 
       lockCmd = "${pkgs.i3lock-color}/bin/i3lock-color --color ${config.colorScheme.palette.base00}";
 
-      # Launch-or-toggle a named (instance) scratchpad with pure i3 + jq, no xdotool.
-      scratch = name: cmd:
+      # Launch-or-toggle a named (instance) scratchpad
+      scratch = name: cmd: let
+        hasWindow = ''${i3msg} -t get_tree | ${jq} -e '[recurse(.nodes[]?,.floating_nodes[]?) | .window_properties? // empty | select(.instance == "${name}")] | length > 0' >/dev/null'';
+      in
         pkgs.writeShellScript "i3-scratch-${name}" ''
-          if ${i3msg} -t get_tree | ${jq} -e '[recurse(.nodes[]?,.floating_nodes[]?) | .window_properties? // empty | select(.instance == "${name}")] | length > 0' >/dev/null; then
+          if ${hasWindow}; then
             ${i3msg} '[instance="${name}"] scratchpad show'
           else
-            exec ${cmd}
+            ${cmd} &
+            for _ in $(seq 1 100); do
+              if ${hasWindow}; then
+                sleep 0.05
+                ${i3msg} '[instance="${name}"] scratchpad show'
+                break
+              fi
+              sleep 0.05
+            done
           fi
         '';
 
