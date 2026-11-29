@@ -17,7 +17,7 @@
 
   pass-secret-service = import ./pass-secret-service;
 
-  forgit = import ./forgit;
+  # forgit = import ./forgit;
 
   # wl-clipboard = import ./wl-clipboard;
 
