@@ -35,7 +35,7 @@ in
             enable_primary = false;
             sensitive_mime_types = ["x-kde-passwordManagerHint"];
             capture_image = true;
-            filter_image_max_size = 5242880;
+            filter_image_max_size = 33554432;
           };
 
           desktop_notification = {
@@ -48,17 +48,20 @@ in
 
       programs.rofi = {
         enable = true;
-        settings. font = "${config.fontProfiles.regular.name} 15";
+        settings.font = "${config.fontProfiles.regular.name} 15";
       };
 
       xsession.windowManager.i3.config = mkIf config.desktop.xorg.compositors.i3.enable {
         keybindings = let
-          rofi = lib.getExe pkgs.rofi;
+          rofi = lib.getExe config.programs.rofi.finalPackage;
+          xclip = lib.getExe pkgs.xclip;
           powerMenu = "${rofi} -show p -modi 'p:${lib.getExe pkgs.rofi-power-menu} --choices=suspend/logout/lockscreen/reboot/shutdown/hibernate' -theme-str 'window {width: 8em;} listview {lines: 5; scrollbar: false;}'";
           clipboard = lib.getExe pkgs.inputs.rofi-tools.rofi-clipcat;
+          rofiCalc = ''${rofi} -show calc -modi calc -no-show-match -no-sort -calc-command "echo -n '{result}' | ${xclip} -selection clipboard"'';
         in {
           "Mod4+d" = "exec ${rofi} -show run";
           "Mod4+x" = "exec ${rofi} -show drun";
+          "Mod4+Shift+s" = "exec ${rofiCalc}";
           "Mod4+BackSpace" = ''exec "${powerMenu}"'';
           "Ctrl+Mod1+v" = "exec ${clipboard}";
         };

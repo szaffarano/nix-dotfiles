@@ -32,33 +32,37 @@ in
         rofi.enable = lib.mkDefault true;
       };
 
-      home.packages = with pkgs; [
-        (aspellWithDicts (
-          dicts:
-            with dicts; [
-              en
-              es
-            ]
-        ))
-        brightnessctl
-        gthumb
-        imagemagick
-        libnotify
-        networkmanagerapplet
-        pasystray
-        pavucontrol
-        playerctl
-        pulseaudio
-        vlc
-        weechat
-        xclip
-        xdg-utils
-        xrandr
-        xsel
-      ];
+      home = {
+        packages = with pkgs; [
+          (aspellWithDicts (
+            dicts:
+              with dicts; [
+                en
+                es
+              ]
+          ))
+          brightnessctl
+          gthumb
+          imagemagick
+          libnotify
+          networkmanagerapplet
+          pasystray
+          pavucontrol
+          playerctl
+          pulseaudio
+          vlc
+          weechat
+          xclip
+          xdg-utils
+          xrandr
+          xsel
+        ];
 
-      home.sessionVariables = {
-        QT_QPA_PLATFORM = "xcb";
+        sessionVariables = {
+          QT_QPA_PLATFORM = "xcb";
+        };
+
+        shellAliases.pbcopy = "xclip -selection clipboard";
       };
     };
   }

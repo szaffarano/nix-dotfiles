@@ -42,35 +42,39 @@ in
         };
       };
 
-      home.packages = with pkgs; [
-        (aspellWithDicts (
-          dicts:
-            with dicts; [
-              en
-              es
-            ]
-        ))
-        glib
-        grim
-        gthumb
-        gtk3
-        imagemagick
-        mimeo
-        pulseaudio
-        slurp
-        vlc
-        waypipe
-        weechat
-        wf-recorder
-        wl-mirror
-        xdg-utils
-        ydotool
-      ];
+      home = {
+        packages = with pkgs; [
+          (aspellWithDicts (
+            dicts:
+              with dicts; [
+                en
+                es
+              ]
+          ))
+          glib
+          grim
+          gthumb
+          gtk3
+          imagemagick
+          mimeo
+          pulseaudio
+          slurp
+          vlc
+          waypipe
+          weechat
+          wf-recorder
+          wl-mirror
+          xdg-utils
+          ydotool
+        ];
 
-      home.sessionVariables = {
-        MOZ_ENABLE_WAYLAND = 1;
-        QT_QPA_PLATFORM = "wayland";
-        LIBSEAT_BACKEND = "logind";
+        shellAliases.pbcopy = "wl-copy";
+
+        sessionVariables = {
+          MOZ_ENABLE_WAYLAND = 1;
+          QT_QPA_PLATFORM = "wayland";
+          LIBSEAT_BACKEND = "logind";
+        };
       };
     };
   }
