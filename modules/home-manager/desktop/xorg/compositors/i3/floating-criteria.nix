@@ -9,6 +9,10 @@
       {window_role = "bubble";}
       {window_role = "dialog";}
       {window_type = "dialog";}
+      {
+        class = "flameshot";
+        title = "Configuration";
+      }
 
       {class = "pavucontrol";}
       {instance = "floating";}
