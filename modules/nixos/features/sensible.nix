@@ -59,6 +59,8 @@ in {
       fish.enable = lib.mkDefault true;
     };
 
+    nix.channel.enable = false;
+
     zramSwap.enable = enabled;
 
     nixos.custom.features.register = feature_name;
