@@ -128,6 +128,8 @@
 
     home.packages = with pkgs; [
       arch
+      backup-claude-config
+      backup-pi-config
       bc
       boot-status
       bottom

@@ -4,6 +4,8 @@
 
   packages = {
     arch = callPackage ./arch {};
+    backup-claude-config = callPackage ./backup-claude-config {};
+    backup-pi-config = callPackage ./backup-pi-config {};
     boot-status = callPackage ./boot-status {};
     check-elastic-endpoint = callPackage ./check-elastic-endpoint {};
     cleanup-merged-branches = callPackage ./cleanup-merged-branches {};
