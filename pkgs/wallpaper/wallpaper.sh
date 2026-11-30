@@ -20,7 +20,8 @@ if [ "$OFFLINE" = false ]; then
 	img="$(curl 'https://unsplash.it/1920/1080/?random' \
 		-LJO -s --output-dir "$wallpapers" --write-out '%{filename_effective}')"
 
-	find "$wallpapers" -maxdepth 1 -type f | head -n -$KEEP_LATESTS | xargs -I {} rm {}
+	find "$wallpapers" -maxdepth 1 -type f -printf '%T@ %p\n' | sort -rn |
+		tail -n +$((KEEP_LATESTS + 1)) | cut -d' ' -f2- | xargs -r -d '\n' rm --
 else
 	img="$(find "$wallpapers" -type f | shuf -n 1)"
 fi
