@@ -48,7 +48,7 @@ get_merged_pr_branches() {
 }
 
 get_local_branches() {
-	git branch | sed 's/^\*\? *//g' | grep -v "^\s*${MAIN_BRANCH}$" | sort
+	git branch | sed 's/^[*+]\? *//g' | grep -v "^\s*${MAIN_BRANCH}$" | sort
 }
 
 get_worktree_branches() {
@@ -150,7 +150,7 @@ process_branches_merged_into_main() {
 	local blocked
 
 	log_info "Checking for branches merged into ${MAIN_BRANCH}..."
-	merged_into_main=$(get_branches_merged_into_main | sed 's/^ *//' | sort)
+	merged_into_main=$(get_branches_merged_into_main | sed 's/^[*+ ] *//' | sort)
 	worktree_branches=$(get_worktree_branches)
 
 	if [ -z "$merged_into_main" ]; then
