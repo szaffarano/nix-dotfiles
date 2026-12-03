@@ -10,7 +10,7 @@ workflows:
     '.github/workflows/nix-checks.yml':
         - 'actions/checkout@v7.0.1'
         - 'astro/deadnix-action@main'
-        - 'cachix/cachix-action@v17'
+        - 'cachix/cachix-action@v18'
         - 'cachix/install-nix-action@v32.1.0'
         - 'jocelynthode/statix-action@master'
     '.github/workflows/pre-commit.yml':
@@ -31,9 +31,9 @@ dependencies:
         repo_id: 437983069
         uses:
             - 'peter-evans/create-pull-request@v7'
-    'cachix/cachix-action@v17':
-        ref: 'v17'
-        commit: 'sha1-38b082610b782e7e93e209c35fd730d399dee866'
+    'cachix/cachix-action@v18':
+        ref: 'v18'
+        commit: 'sha1-982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d'
         owner_id: 36824654
         repo_id: 211717886
     'cachix/install-nix-action@v32.1.0':
