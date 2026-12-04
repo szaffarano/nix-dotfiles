@@ -11,9 +11,6 @@ in
 
     config = mkIf cfg.enable {
       programs.i3status-rust = let
-        iconToggleOff = builtins.fromJSON ''"\uf09c"'';
-        iconToggleOn = builtins.fromJSON ''"\uf023"'';
-
         batteryState = {
           "0..20" = "critical";
           "21..70" = "warning";
@@ -33,8 +30,16 @@ in
       in {
         enable = true;
         bars.default = {
-          icons = "awesome4";
-          theme = "plain";
+          icons = "none";
+          settings = {
+            theme = {
+              theme = "plain";
+              overrides = {
+                bell = "";
+                bell-slash = "DND";
+              };
+            };
+          };
           blocks = [
             {
               block = "disk_space";
@@ -62,7 +67,6 @@ in
                 }
               ];
             }
-
             {
               block = "bluetooth";
               mac = "A8:E6:E8:6C:74:99";
@@ -90,36 +94,10 @@ in
               ];
             }
             {
-              block = "toggle";
-              command_on = lockOn;
-              command_off = lockOff;
-              command_state = "${pkgs.systemd}/bin/systemctl --user is-active --quiet xautolock-session.service && echo on";
-              format = " $icon ";
-              icon_off = "toggle_off";
-              icon_on = "toggle_on";
-              state_off = "warning";
-              state_on = "idle";
-              icons_overrides = {
-                toggle_off = iconToggleOff;
-                toggle_on = iconToggleOn;
-              };
-            }
-            {
-              block = "notify";
-              driver = "dunst";
-              click = [
-                {
-                  button = "left";
-                  action = "show";
-                }
-                {
-                  button = "right";
-                  action = "toggle_paused";
-                }
-              ];
-            }
-            {
               block = "battery";
+              format = " $icon $percentage ";
+              full_format = " $percentage ";
+              not_charging_format = " $percentage ";
             }
             {
               block = "time";
@@ -131,6 +109,38 @@ in
                   cmd = "${pkgs.zenity}/bin/zenity --calendar";
                 }
               ];
+            }
+            {
+              block = "toggle";
+              command_on = lockOn;
+              command_off = lockOff;
+              command_state = "${pkgs.systemd}/bin/systemctl --user is-active --quiet xautolock-session.service && echo on";
+              format = " $icon ";
+              state_off = "warning";
+              state_on = "idle";
+              icons_overrides = {
+                toggle_on = builtins.fromJSON ''"\uf06e"'';
+                toggle_off = builtins.fromJSON ''"\uf070"'';
+              };
+            }
+            {
+              block = "notify";
+              driver = "dunst";
+              format = " $icon{ $notification_count|} ";
+              click = [
+                {
+                  button = "left";
+                  action = "show";
+                }
+                {
+                  button = "right";
+                  action = "toggle_paused";
+                }
+              ];
+              icons_overrides = {
+                bell = builtins.fromJSON ''"\uf0f3"'';
+                bell-slash = builtins.fromJSON ''"\uf1f6"'';
+              };
             }
           ];
         };
