@@ -21,7 +21,7 @@
     mkdir -p /tmp/pki/ram && sudo mount -t tmpfs -o size=10M tmpfs /tmp/pki/ram
     mkdir -p /tmp/pki/ram/etc/ssh && cd /tmp/pki/ram/etc/ssh
     ssh-keygen -t ed25519 -C <some comment> -f ssh_host_ed25519_key
-    ssh-keygen -t rsa -C <some comment> -f ssh_host_rsa_key
+    ssh-keygen -t rsa -b 4096 -C <some comment> -f ssh_host_rsa_key
    ```
 
    Only `mount` needs `sudo` — run `ssh-keygen` as your normal user. If the

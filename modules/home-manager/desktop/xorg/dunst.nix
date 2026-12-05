@@ -14,6 +14,11 @@ in
     config = mkIf cfg.enable {
       services.dunst = {
         enable = true;
+        iconTheme = {
+          package = config.gtk.iconTheme.package;
+          name = config.gtk.iconTheme.name;
+          size = "32x32";
+        };
         settings = {
           global = {
             font = "${monospace.name} 10";
@@ -21,7 +26,7 @@ in
             frame_color = "#${colors.base0D}";
             separator_color = "frame";
             corner_radius = 4;
-            offset = "12x12";
+            offset = "5x32";
             origin = "bottom-right";
           };
           urgency_low = {

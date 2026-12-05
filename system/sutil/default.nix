@@ -53,6 +53,7 @@ in {
       "i3"
       "laptop"
       "nix-ld"
+      "ollama"
       "quietboot"
       "sensible"
       "syncthing"
