@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/bump-flakes.yml':
         - 'actions/checkout@v7.0.1'
-        - 'determinatesystems/determinate-nix-action@v3.24.3'
+        - 'determinatesystems/determinate-nix-action@v3.24.5'
         - 'determinatesystems/update-flake-lock@main'
     '.github/workflows/nix-checks.yml':
         - 'actions/checkout@v7.0.1'
@@ -51,9 +51,9 @@ dependencies:
         commit: 'sha1-6929a9a6d1807689191dcc8bbe62b54d70a32b42'
         owner_id: 957246
         repo_id: 258052107
-    'determinatesystems/determinate-nix-action@v3.24.3':
-        ref: 'v3.24.3'
-        commit: 'sha1-4b040423529d49b1a19ba918742e0aa9aa95031a'
+    'determinatesystems/determinate-nix-action@v3.24.5':
+        ref: 'v3.24.5'
+        commit: 'sha1-d807decd753207f0fad037e6bef17ded35c92b04'
         owner_id: 80991770
         repo_id: 983748827
         uses:
