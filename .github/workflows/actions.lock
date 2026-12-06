@@ -60,7 +60,7 @@ dependencies:
             - 'determinatesystems/nix-installer-action@2559b44fed7d4fc978e8dd0e379661afb8b73590'
     'determinatesystems/flakehub-cache-action@main':
         ref: 'main'
-        commit: 'sha1-599f4b231216aed692532bc717021b9b0aafb35d'
+        commit: 'sha1-208b5513a5ebfdf1a10edbd6024fab3b403b66da'
         owner_id: 80991770
         repo_id: 918259998
         uses:
