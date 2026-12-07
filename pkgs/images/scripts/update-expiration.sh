@@ -20,6 +20,9 @@ function main() {
 		die "Usage: $0 <expiration>"
 	fi
 	local expiration=$1
+	: "${IDENTITY:?Set IDENTITY to the email address of your GPG key}"
+	: "${CERTIFY_PASS:?Set CERTIFY_PASS to your GPG password}"
+
 	local keyid
 	local keyfp
 	local output

@@ -1,6 +1,5 @@
 {pkgs, ...}: {
   home = {
-    custom.features.enable = [];
     packages = [pkgs.gcc];
   };
 

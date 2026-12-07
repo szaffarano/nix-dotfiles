@@ -3,11 +3,7 @@
   lib,
   pkgs,
   ...
-}: let
-  gh_feature = "gh";
-
-  gh_enabled = builtins.elem gh_feature config.home.custom.features.enable;
-in {
+}: {
   config = let
     delta.themes = pkgs.fetchurl {
       url = "https://raw.githubusercontent.com/dandavison/delta/0.18.2/themes.gitconfig";
@@ -30,8 +26,7 @@ in {
           side-by-side = false;
         };
       };
-      gh = lib.mkIf gh_enabled {
-        enable = true;
+      gh = lib.mkIf config.programs.gh.enable {
         extensions = with pkgs; [
           gh-actions-lock
           gh-dash
@@ -134,9 +129,6 @@ in {
       };
     };
     home = lib.mkIf config.programs.git.enable {
-      custom = {
-        features.register = "gh";
-      };
       packages = with pkgs;
         lib.optionals config.desktop.tools.keepassxc.enable [
           (git-credential-keepassxc.override {

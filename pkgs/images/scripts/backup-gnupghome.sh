@@ -14,6 +14,8 @@ function main() {
 
 	[ -d "$1" ] || die "$1 not found"
 
+	: "${IDENTITY:?Set IDENTITY to the email address of your GPG key}"
+
 	local output
 	local keyid
 

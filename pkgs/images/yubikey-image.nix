@@ -13,7 +13,7 @@
   mount-volumes =
     (pkgs.writeShellApplication {
       name = "mount-volumes";
-      runtimeInputs = [pkgs.coreutils];
+      runtimeInputs = [pkgs.coreutils pkgs.util-linux];
       text = builtins.readFile ./scripts/mount-volumes.sh;
     })
     // {

@@ -1,5 +1,5 @@
 {
-  description = "Sebas's home-manager configurations";
+  description = "Sebas's NixOS configurations";
 
   nixConfig = {
     extra-substituters = [
@@ -136,6 +136,19 @@
           )
       );
 
+    # Evaluation needs no build, so one system is enough for all hosts.
+    evalPkgs = import nixpkgs {system = "x86_64-linux";};
+    # Evaluate every machine so a broken host fails before switch time.
+    # Reading the derivation path evaluates the whole system configuration.
+    hostChecks =
+      lib.mapAttrs' (
+        name: host: {
+          name = "check-${name}";
+          value = evalPkgs.runCommand "check-${name}" {} "echo ${builtins.unsafeDiscardStringContext host.config.system.build.toplevel.drvPath} > $out";
+        }
+      )
+      self.nixosConfigurations;
+
     treefmtEval = forEachSystem (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
   in {
     overlays = import ./overlays {inherit inputs outputs;};
@@ -173,26 +186,28 @@
       };
     };
 
-    checks = forEachSystem (pkgs: {
-      pre-commit-check = inputs.pre-commit-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
-        src = self;
-        hooks = {
-          alejandra.enable = true;
-          deadnix.enable = true;
-          detect-private-keys.enable = true;
-          end-of-file-fixer.enable = true;
-          mixed-line-endings.enable = true;
-          pyright.enable = true;
-          ruff.enable = true;
-          ruff-format.enable = true;
-          rumdl.enable = true;
-          shfmt.enable = true;
-          statix.enable = true;
-          stylua.enable = true;
-          taplo.enable = true;
-          trim-trailing-whitespace.enable = true;
+    checks = forEachSystem (pkgs:
+      hostChecks
+      // {
+        pre-commit-check = inputs.pre-commit-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
+          src = self;
+          hooks = {
+            alejandra.enable = true;
+            deadnix.enable = true;
+            detect-private-keys.enable = true;
+            end-of-file-fixer.enable = true;
+            mixed-line-endings.enable = true;
+            pyright.enable = true;
+            ruff.enable = true;
+            ruff-format.enable = true;
+            rumdl.enable = true;
+            shfmt.enable = true;
+            statix.enable = true;
+            stylua.enable = true;
+            taplo.enable = true;
+            trim-trailing-whitespace.enable = true;
+          };
         };
-      };
-    });
+      });
   };
 }

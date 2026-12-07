@@ -46,13 +46,16 @@ users with encrypted secrets using SOPS.
 │   ├── bock/              # VM/server configuration
 │   ├── weisse/            # Laptop configuration
 │   ├── pilsen/            # Desktop configuration
-│   └── zaffarano-elastic/ # Work machine configuration
+│   ├── sutil/             # Server configuration
+│   └── carbon/            # Work laptop configuration
 ├── users/                 # Per-user, per-machine home-manager configs
-│   └── sebas/             # User 'sebas' configurations
-│       ├── bock.nix
-│       ├── weisse.nix
-│       ├── pilsen.nix
-│       └── zaffarano-elastic.nix
+│   ├── sebas/             # User 'sebas' configurations
+│   │   ├── bock.nix
+│   │   ├── weisse.nix
+│   │   ├── pilsen.nix
+│   │   └── sutil.nix
+│   └── szaffarano/        # User 'szaffarano' configurations
+│       └── carbon.nix
 ├── treefmt.nix            # treefmt configuration
 ├── shell.nix              # Development shells
 └── .sops.yaml             # SOPS secrets configuration
@@ -73,7 +76,7 @@ The `flake.nix` defines:
 
 **Outputs**:
 
-- `nixosConfigurations`: 4 machines (bock, weisse, pilsen, zaffarano-elastic)
+- `nixosConfigurations`: 5 machines (bock, weisse, pilsen, sutil, carbon)
 - `packages`: Custom packages per system
 - `overlays`: Nixpkgs modifications
 - `devShells`: Development environments
@@ -189,7 +192,6 @@ Users have per-machine configs in `users/<username>/<hostname>.nix`:
 ```nix
 # users/sebas/bock.nix
 { pkgs, ... }: {
-  home.custom.features.enable = [];
   home.packages = [ pkgs.gcc ];
 
   terminal.zsh = {
@@ -379,9 +381,10 @@ nix build '.#nixosConfigurations.<hostname>.config.system.build.toplevel'
 # Apply system configuration
 sudo nixos-rebuild switch --flake .#<hostname>
 
-# Apply home-manager configuration
-home-manager switch --flake .
 ```
+
+Home-manager is applied through the NixOS module, so the command above also
+updates the user's home configuration. There is no standalone `home-manager switch`.
 
 ## Code Style Guidelines
 
@@ -443,30 +446,30 @@ home-manager switch --flake .
 - **bock**: VM/server (x86_64-linux)
 - **weisse**: Laptop with desktop environment
 - **pilsen**: Desktop workstation
-- **zaffarano-elastic**: Work machine
-- **carbon**: Work laptop (replacing zaffarano-elastic)
+- **sutil**: Server
+- **carbon**: Work laptop (user `szaffarano`)
 
 ## Common Tasks
 
 ### Adding a New Machine
 
 1. Generate SSH host keys for the machine
-2. Convert to age format: `ssh-to-age -i ssh_host_ed25519_key.pub`
-3. Add age recipient to `.sops.yaml`
-4. Create `system/<hostname>/default.nix`
-5. Create `system/<hostname>/hardware-configuration.nix`
-6. Create `system/<hostname>/disk-config.nix` (Disko)
-7. Create `system/<hostname>/secrets.yaml` with `sops`
-8. Add machine to `flake.nix` outputs.nixosConfigurations
-9. Create `users/<username>/<hostname>.nix`
+1. Convert to age format: `ssh-to-age -i ssh_host_ed25519_key.pub`
+1. Add age recipient to `.sops.yaml`
+1. Create `system/<hostname>/default.nix`
+1. Create `system/<hostname>/hardware-configuration.nix`
+1. Create `system/<hostname>/disk-config.nix` (Disko)
+1. Create `system/<hostname>/secrets.yaml` with `sops`
+1. Add machine to `flake.nix` outputs.nixosConfigurations
+1. Create `users/<username>/<hostname>.nix`
 
 ### Adding a New Feature
 
 1. Create feature module in `modules/nixos/features/<feature>.nix`
 
-2. Add to `modules/nixos/features/default.nix` imports
+1. Add to `modules/nixos/features/default.nix` imports
 
-3. Use pattern:
+1. Use pattern:
 
    ```nix
    let
@@ -484,15 +487,15 @@ home-manager switch --flake .
 
 1. Create `pkgs/<package-name>/default.nix`
 
-2. Add to `pkgs/default.nix` packages set
+1. Add to `pkgs/default.nix` packages set
 
-3. Reference as `pkgs.<package-name>` in configs
+1. Reference as `pkgs.<package-name>` in configs
 
 ### Managing Secrets
 
 1. Edit secrets: `sops system/<hostname>/secrets.yaml`
 
-2. Reference in config:
+1. Reference in config:
 
    ```nix
    sops.secrets.<secret-name> = {
@@ -501,21 +504,21 @@ home-manager switch --flake .
    };
    ```
 
-3. Access as `config.sops.secrets.<secret-name>.path`
+1. Access as `config.sops.secrets.<secret-name>.path`
 
 ### Secret Management Workflow
 
 1. Generate SSH keys for new machines
-2. Convert to age format with ssh-to-age
-3. Update `.sops.yaml` with new recipients
-4. Create/edit secrets files with `sops`
-5. Reference secrets in system configurations
+1. Convert to age format with ssh-to-age
+1. Update `.sops.yaml` with new recipients
+1. Create/edit secrets files with `sops`
+1. Reference secrets in system configurations
 
 ## Important Notes
 
 - **Always use flake-based commands**: `nix develop`, `nix fmt`, `nix flake check`
 - **System changes require sudo**: `sudo nixos-rebuild switch --flake .#<hostname>`
-- **Home-manager changes run as user**: `home-manager switch --flake .`
+- **Home-manager is part of the system build**: there is no standalone `home-manager switch`
 - **Secrets are per-machine**: Each machine has its own `secrets.yaml`
 - **LUKS encryption**: Most machines use LUKS + BTRFS subvolumes
 - **Feature flags**: Use the custom feature system for optional components

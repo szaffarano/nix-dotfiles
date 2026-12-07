@@ -35,8 +35,8 @@ function main() {
 
 	[ -b /dev/mapper/$mapper_name ] || cryptsetup luksOpen "$encrypted_device" $mapper_name
 
-	mount /dev/mapper/$mapper_name $encrypted_mount_point
-	mount "$public_device" $public_mount_point
+	mountpoint -q "$encrypted_mount_point" || mount /dev/mapper/$mapper_name $encrypted_mount_point
+	mountpoint -q "$public_mount_point" || mount "$public_device" $public_mount_point
 }
 
 main "$@"

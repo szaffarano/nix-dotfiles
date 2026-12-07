@@ -1,4 +1,6 @@
 # Backs up Claude Code's GLOBAL user configuration.
+set -euo pipefail
+
 # Usage: backup-claude-config [output-dir]   (default: current directory)
 
 OUT="${1:-$PWD}"
