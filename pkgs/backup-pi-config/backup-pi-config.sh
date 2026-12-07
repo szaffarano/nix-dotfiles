@@ -1,4 +1,6 @@
 # Backs up pi's GLOBAL user configuration.
+set -euo pipefail
+
 # Usage: backup-pi-config [output-dir]   (default: current directory)
 
 OUT="${1:-$PWD}"
