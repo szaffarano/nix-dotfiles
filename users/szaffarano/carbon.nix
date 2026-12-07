@@ -5,7 +5,6 @@
 }: {
   home = {
     custom = {
-      features.enable = [];
       allowed-unfree-packages = [pkgs.confluent-cli];
     };
     packages = with pkgs; [

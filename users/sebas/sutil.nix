@@ -7,7 +7,6 @@
     pointerCursor.size = lib.mkForce 32;
 
     custom = {
-      features.enable = [];
       allowed-unfree-packages = [pkgs.confluent-cli];
     };
     packages = [];

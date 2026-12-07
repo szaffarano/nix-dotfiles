@@ -1,8 +1,4 @@
-{
-  lib,
-  config,
-  ...
-}: {
+{lib, ...}: {
   options = with lib; {
     home.custom = {
       debug = mkEnableOption "debug home-manager";
@@ -28,21 +24,6 @@
             Instead of having a "catch all" true or a centalized predicate, this
             option alows modules to include manage independent lists of packages.
           '';
-        };
-      features = with types;
-        mkOption {
-          type = submodule {
-            options = {
-              register = mkOption {
-                type = lines;
-                default = "";
-              };
-              enable = mkOption {
-                type = listOf (enum (lib.splitString "\n" config.home.custom.features.register));
-                default = [];
-              };
-            };
-          };
         };
     };
   };

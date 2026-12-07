@@ -61,7 +61,7 @@ in {
         "${flakeRoot}/users/${userName}/${hostName}.nix"
       ];
       config = {
-        home.custom.features.enable = ["gh"];
+        programs.gh.enable = true;
         programs = {
           gpg = {
             enable = true;
