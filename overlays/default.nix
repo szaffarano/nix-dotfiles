@@ -11,13 +11,7 @@
 
   # cliphist = import ./cliphist;
 
-  # intel-graphics-compiler = import ./intel-graphics-compiler;
-
   nur = inputs.nur.overlays.default;
-
-  pass-secret-service = import ./pass-secret-service;
-
-  # forgit = import ./forgit;
 
   # wl-clipboard = import ./wl-clipboard;
 
